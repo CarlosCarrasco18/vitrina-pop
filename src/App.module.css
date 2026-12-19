@@ -18,6 +18,12 @@
   gap: var(--space-l);
 }
 
+.count {
+  margin: var(--space-m) 0;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
 @media (max-width: 900px) {
   .main {
     grid-template-columns: minmax(0, 1fr);
