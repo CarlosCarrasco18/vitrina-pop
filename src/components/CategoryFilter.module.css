@@ -1,0 +1,26 @@
+.filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.label {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.select {
+  padding: var(--space-xs) var(--space-m);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--card-bg);
+  color: var(--text-h);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.select:hover {
+  border-color: var(--accent);
+}

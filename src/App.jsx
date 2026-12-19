@@ -2,11 +2,12 @@ import { useState } from "react";
 import styles from "./App.module.css";
 import Header from "./components/Header.jsx";
 import Panel from "./components/Panel.jsx";
+import CategoryFilter from "./components/CategoryFilter.jsx";
 import StockFilter from "./components/StockFilter.jsx";
 import ProductCard from "./components/ProductCard.jsx";
 import Cart from "./components/Cart.jsx";
 import Footer from "./components/Footer.jsx";
-import { initialProducts } from "./data/products.js";
+import { categories, initialProducts } from "./data/products.js";
 
 const stockOptions = {
   all: {
@@ -25,6 +26,7 @@ const stockOptions = {
 
 const App = () => {
   const [products, setProducts] = useState(initialProducts);
+  const [category, setCategory] = useState("Todas");
   const [stock, setStock] = useState("all");
 
   const handleAdd = (id) => {
@@ -47,31 +49,46 @@ const App = () => {
     setProducts(products.map((product) => ({ ...product, inCart: false })));
   };
 
-  const visibleProducts = products.filter(stockOptions[stock].test);
+  const visibleProducts = products.filter(
+    (product) =>
+      stockOptions[stock].test(product) &&
+      (category === "Todas" || product.category === category),
+  );
 
   return (
     <>
       <Header products={products} />
       <main className={styles.main}>
         <Panel title="Nuestros Funkos">
-          <StockFilter
-            options={stockOptions}
-            value={stock}
-            onChange={setStock}
-          />
+          <div className={styles.toolbar}>
+            <CategoryFilter
+              categories={categories}
+              value={category}
+              onChange={setCategory}
+            />
+            <StockFilter
+              options={stockOptions}
+              value={stock}
+              onChange={setStock}
+            />
+          </div>
           <p className={styles.count} aria-live="polite">
             Mostrando {visibleProducts.length} de {products.length} Funkos
           </p>
-          <ul className={styles.list}>
-            {visibleProducts.map((product) => (
-              <li key={product.id}>
-                <ProductCard
-                  product={product}
-                  onAdd={() => handleAdd(product.id)}
-                />
-              </li>
-            ))}
-          </ul>
+          {visibleProducts.length === 0 ? (
+            <p className={styles.empty}>No hay Funkos con estos filtros.</p>
+          ) : (
+            <ul className={styles.list}>
+              {visibleProducts.map((product) => (
+                <li key={product.id}>
+                  <ProductCard
+                    product={product}
+                    onAdd={() => handleAdd(product.id)}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
         </Panel>
         <Panel title="Tu carrito">
           <Cart
