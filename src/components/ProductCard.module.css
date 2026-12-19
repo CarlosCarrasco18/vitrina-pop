@@ -1,0 +1,118 @@
+.card {
+  height: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-l);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  text-align: center;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.cardSoldOut {
+  background: var(--bg);
+  box-shadow: none;
+}
+
+.image {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  margin-bottom: var(--space-s);
+}
+
+.cardSoldOut .image {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.series {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.description {
+  font-size: var(--fs-small);
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.price {
+  font-family: var(--display);
+  font-size: var(--fs-price);
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.stock {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: var(--space-xs) 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.available {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.soldOut {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.status {
+  min-height: 1.5em;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--success);
+}
+
+.button {
+  margin-top: auto;
+  width: 100%;
+  padding: 0.65rem var(--space-m);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  box-shadow: var(--shadow-pop);
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.button:disabled {
+  background: var(--border);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover {
+    transform: none;
+  }
+}
