@@ -1,4 +1,8 @@
 .main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  align-items: start;
+  column-gap: var(--space-xl);
   padding-bottom: var(--space-xl);
 }
 
@@ -12,4 +16,10 @@
     minmax(min(var(--card-min), 100%), 1fr)
   );
   gap: var(--space-l);
+}
+
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

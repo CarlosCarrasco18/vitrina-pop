@@ -1,19 +1,7 @@
-import { useState } from "react";
 import styles from "./ProductCard.module.css";
+import { formatPrice } from "../utils/formatPrice.js";
 
-const formatPrice = (price) =>
-  new Intl.NumberFormat("es-EC", {
-    style: "currency",
-    currency: "USD",
-  }).format(price);
-
-const ProductCard = ({ product }) => {
-  const [inCart, setInCart] = useState(false);
-
-  const handleAdd = () => {
-    setInCart(true);
-  };
-
+const ProductCard = ({ product, onAdd }) => {
   const cardClass = product.inStock
     ? styles.card
     : `${styles.card} ${styles.cardSoldOut}`;
@@ -31,18 +19,23 @@ const ProductCard = ({ product }) => {
       <p className={styles.series}>{product.series}</p>
       <p className={styles.description}>{product.description}</p>
       <p className={styles.price}>{formatPrice(product.price)}</p>
-      <p className={stockClass}>{product.inStock ? "Disponible" : "Agotado"}</p>
-      <p className={styles.status} aria-live="polite">
-        {inCart ? "En tu carrito" : ""}
+      <p className={stockClass}>
+        {product.inStock ? "Disponible" : <strong>Agotado</strong>}
       </p>
-      <button
-        type="button"
-        className={styles.button}
-        onClick={handleAdd}
-        disabled={!product.inStock || inCart}
-      >
-        Agregar al carrito
-      </button>
+      <p className={styles.status} aria-live="polite">
+        {product.inCart ? "En tu carrito" : ""}
+      </p>
+      {product.inStock && (
+        <button
+          type="button"
+          className={styles.button}
+          onClick={onAdd}
+          disabled={product.inCart}
+          aria-describedby={`product-${product.id}-name`}
+        >
+          Agregar al carrito
+        </button>
+      )}
     </article>
   );
 };

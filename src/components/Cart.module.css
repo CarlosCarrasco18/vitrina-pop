@@ -1,0 +1,89 @@
+.cart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  padding: var(--space-l);
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-bg);
+}
+
+.empty {
+  padding: var(--space-l);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+
+.name {
+  flex: 1;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.price {
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.remove {
+  padding: var(--space-xs) var(--space-m);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--danger);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.remove:hover {
+  background: var(--danger-bg);
+}
+
+.total {
+  text-align: right;
+}
+
+.total strong {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  color: var(--text-h);
+}
+
+.emptyButton {
+  padding: 0.65rem var(--space-l);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--card-bg);
+  color: var(--accent);
+  font-weight: 700;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.emptyButton:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
