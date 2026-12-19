@@ -39,6 +39,16 @@
   font-weight: 500;
 }
 
+.cart {
+  margin-top: var(--space-s);
+  padding: var(--space-s) var(--space-l);
+  border-radius: var(--radius-pill);
+  background: var(--pop);
+  color: var(--on-pop);
+  font-weight: 700;
+  box-shadow: var(--shadow-pop);
+}
+
 @keyframes float {
   0%,
   100% {
