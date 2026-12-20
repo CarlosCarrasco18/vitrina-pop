@@ -1,4 +1,8 @@
 .main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  align-items: start;
+  column-gap: var(--space-xl);
   padding-bottom: var(--space-xl);
 }
 
@@ -12,4 +16,31 @@
     minmax(min(var(--card-min), 100%), 1fr)
   );
   gap: var(--space-l);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m) var(--space-xl);
+}
+
+.empty {
+  padding: var(--space-xl) var(--space-l);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+.count {
+  margin: var(--space-m) 0;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -8,6 +8,7 @@ export const initialProducts = [
     description: "El guerrero saiyajin listo para la batalla.",
     imagePath: "/images/goku.png",
     inStock: true,
+    inCart: false,
   },
   {
     id: 2,
@@ -18,6 +19,7 @@ export const initialProducts = [
     description: "El ninja de la Aldea de la Hoja.",
     imagePath: "/images/naruto.png",
     inStock: true,
+    inCart: false,
   },
   {
     id: 3,
@@ -28,6 +30,7 @@ export const initialProducts = [
     description: "La chica de los poderes y los waffles.",
     imagePath: "/images/eleven.png",
     inStock: false,
+    inCart: false,
   },
   {
     id: 4,
@@ -38,6 +41,7 @@ export const initialProducts = [
     description: "El mago con la cicatriz más famosa.",
     imagePath: "/images/harry-potter.png",
     inStock: true,
+    inCart: false,
   },
   {
     id: 5,
@@ -48,6 +52,7 @@ export const initialProducts = [
     description: "El compañero eléctrico de todo entrenador.",
     imagePath: "/images/pikachu.png",
     inStock: true,
+    inCart: false,
   },
   {
     id: 6,
@@ -58,5 +63,13 @@ export const initialProducts = [
     description: "El fontanero más saltarín del Reino Champiñón.",
     imagePath: "/images/mario.png",
     inStock: true,
+    inCart: false,
   },
+];
+
+export const categories = [
+  "Todas",
+  "Anime",
+  "Películas y series",
+  "Videojuegos",
 ];
