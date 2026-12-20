@@ -29,14 +29,11 @@ const stockOptions = {
 const App = () => {
   const [products, setProducts] = useState(() => {
     const savedProducts = localStorage.getItem("vitrina-pop-carrito");
-
     if (savedProducts != null) {
       return JSON.parse(savedProducts);
     }
-
     return initialProducts;
   });
-
   const [category, setCategory] = useState("Todas");
   const [stock, setStock] = useState("all");
 
@@ -73,7 +70,6 @@ const App = () => {
   return (
     <>
       <Header products={products} />
-
       <main className={styles.main}>
         <Panel title="Nuestros Funkos">
           <div className={styles.toolbar}>
@@ -82,18 +78,15 @@ const App = () => {
               value={category}
               onChange={setCategory}
             />
-
             <StockFilter
               options={stockOptions}
               value={stock}
               onChange={setStock}
             />
           </div>
-
           <p className={styles.count} aria-live="polite">
             Mostrando {visibleProducts.length} de {products.length} Funkos
           </p>
-
           {visibleProducts.length === 0 ? (
             <p className={styles.empty}>No hay Funkos con estos filtros.</p>
           ) : (
@@ -109,18 +102,15 @@ const App = () => {
             </ul>
           )}
         </Panel>
-
         <Panel title="Tu carrito">
           <Cart
             products={products}
             onRemove={handleRemove}
             onEmpty={handleEmpty}
           />
-
           <SaveCart onSave={handleSave} />
         </Panel>
       </main>
-
       <Footer members={members} />
     </>
   );

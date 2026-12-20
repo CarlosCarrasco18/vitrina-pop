@@ -1,8 +1,8 @@
 import styles from "./Footer.module.css";
 
-const Footer = ({ members }) => {
-  const year = new Date().getFullYear();
+const year = new Date().getFullYear();
 
+const Footer = ({ members }) => {
   return (
     <footer className={styles.footer}>
       <p className={styles.label}>Hecho por:</p>
