@@ -1,0 +1,35 @@
+.save {
+  margin-top: var(--space-l);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.button {
+  padding: 0.65rem var(--space-l);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--pop);
+  color: var(--on-pop);
+  font-weight: 700;
+  box-shadow: var(--shadow-pop);
+  transition: transform 0.1s ease;
+}
+
+.button:active {
+  transform: translateY(2px);
+}
+
+.message {
+  min-height: 1.5em;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--success);
+}
+
+.time {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
