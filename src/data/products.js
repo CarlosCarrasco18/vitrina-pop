@@ -66,3 +66,10 @@ export const initialProducts = [
     inCart: false,
   },
 ];
+
+export const categories = [
+  "Todas",
+  "Anime",
+  "Películas y series",
+  "Videojuegos",
+];

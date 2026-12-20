@@ -18,6 +18,21 @@
   gap: var(--space-l);
 }
 
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m) var(--space-xl);
+}
+
+.empty {
+  padding: var(--space-xl) var(--space-l);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
 .count {
   margin: var(--space-m) 0;
   font-size: var(--fs-small);
